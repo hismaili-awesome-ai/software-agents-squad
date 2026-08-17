@@ -1,0 +1,6 @@
+# Claude Code local state: session settings, credentials, worktrees, caches.
+# Ignored wholesale — settings.local.json can hold API keys, and .claude/worktrees/
+# contains throwaway checkouts that must never be committed.
+.claude/
+
+docs

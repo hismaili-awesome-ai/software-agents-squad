@@ -1,0 +1,18 @@
+{
+  "name": "spring-boot-team",
+  "version": "0.1.0",
+  "description": "Auditable agent-team pipeline for Java + Spring Boot + Spring Data JPA + Spring Security backends. Six narrow roles (Specifier, Architect, SME, Implementer, QA, Auditor) with cost-aware model routing, authoritative-source grounding, and no comment pollution.",
+  "author": {
+    "name": "hismaili"
+  },
+  "keywords": [
+    "java",
+    "spring-boot",
+    "spring-data-jpa",
+    "spring-security",
+    "agent-team",
+    "clean-architecture",
+    "ddd",
+    "tdd"
+  ]
+}

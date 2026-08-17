@@ -1,0 +1,13 @@
+{
+  "name": "frontend-kit",
+  "owner": {
+    "name": "hismaili"
+  },
+  "plugins": [
+    {
+      "name": "frontend-team",
+      "source": "./plugins/frontend-team",
+      "description": "An auditable agent-team pipeline (Preflight -> Router -> Specifier -> Designer -> Architect -> Expert -> Implementer -> QA -> Auditor -> Triage) for building frontend UI features, with dedicated React/Angular packs and a generic-web fallback."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "platform-team",
+  "version": "0.1.0",
+  "description": "Auditable agent-team pipeline for cloud-native platform engineering: Kubernetes, OpenShift, Istio/service mesh, Terraform/IaC, and GitOps. Eight narrow roles (Preflight, Specifier, Architect, SME, Implementer, QA, Auditor, Triage) with cost-aware model routing, authoritative-source grounding, and cluster-safety guardrails.",
+  "author": {
+    "name": "hismaili"
+  },
+  "keywords": [
+    "kubernetes",
+    "openshift",
+    "istio",
+    "service-mesh",
+    "terraform",
+    "gitops",
+    "platform-engineering",
+    "agent-team",
+    "cis-benchmark",
+    "policy-as-code"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "frontend-team",
+  "version": "0.1.0",
+  "description": "Auditable agent-team pipeline for frontend UI development. Shared stages (Preflight, Router, Specifier, Designer, Architect, QA, Triage) plus stack-specific packs (Expert, Implementer, Auditor) for React and Angular today, with a generic-web fallback pack for any other framework. Cost-aware model routing, authoritative-source grounding, accessibility-first design, a file-based workspace-memory cache, and no comment pollution.",
+  "author": {
+    "name": "hismaili"
+  },
+  "keywords": [
+    "frontend",
+    "react",
+    "vue",
+    "angular",
+    "svelte",
+    "accessibility",
+    "wcag",
+    "design-system",
+    "agent-team",
+    "tdd"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "software-factory",
+  "owner": {
+    "name": "hismaili"
+  },
+  "metadata": {
+    "description": "Repo-root catalog for this workspace's auditable agent-team plugins — the software factory the teams work in. Kit-neutral by design: one marketplace serves every kit in the repo, local and remote, so a plugin's ref is identical either way (see docs/adr/0001)."
+  },
+  "plugins": [
+    {
+      "name": "spring-boot-team",
+      "source": "./spring-boot-kit/plugins/spring-boot-team",
+      "description": "An auditable agent-team pipeline (Specifier -> Architect -> SME -> Implementer -> QA -> Auditor) for building Java + Spring Boot + Spring Data JPA + Spring Security backends."
+    },
+    {
+      "name": "platform-team",
+      "source": "./platform-engineering-kit/plugins/platform-team",
+      "description": "An auditable agent-team pipeline (Preflight -> Specifier -> Architect -> SME -> Implementer -> QA -> Auditor, with a Triage router) for designing and building cloud-native platform infrastructure: Kubernetes, OpenShift, Istio/service mesh, Terraform/IaC, and GitOps delivery."
+    },
+    {
+      "name": "devops-team",
+      "source": "./devops-kit/plugins/devops-team",
+      "description": "An auditable agent-team pipeline (Preflight -> Specifier -> Architect -> SME -> Implementer -> QA -> Auditor, with a Triage router) for the software delivery pipeline: CI/CD, containerization, release/deployment orchestration, observability instrumentation, and incident response."
+    }
+  ]
+}

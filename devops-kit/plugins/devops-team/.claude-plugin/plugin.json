@@ -1,0 +1,21 @@
+{
+  "name": "devops-team",
+  "version": "0.1.0",
+  "description": "Auditable agent-team pipeline for the software delivery pipeline: CI/CD, containerization, release/deployment orchestration, observability instrumentation, and incident response. Eight narrow roles (Preflight, Specifier, Architect, SME, Implementer, QA, Auditor, Triage) with cost-aware model routing, authoritative-source grounding, and publish/deploy-safety guardrails.",
+  "author": {
+    "name": "hismaili"
+  },
+  "keywords": [
+    "ci-cd",
+    "github-actions",
+    "gitlab-ci",
+    "containerization",
+    "docker",
+    "release-management",
+    "observability",
+    "sre",
+    "incident-response",
+    "agent-team",
+    "supply-chain-security"
+  ]
+}
