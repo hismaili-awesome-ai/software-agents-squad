@@ -87,7 +87,6 @@ Drop this deliberately flawed class into the scratch project (e.g. `src/main/jav
 @Service
 public class BadUserService {
     @Autowired private JdbcTemplate jdbc;
-    private static final String API_KEY = "<STRIPE_API_KEY_PLACEHOLDER>";
 
     public List<Map<String,Object>> find(String email) {
         return jdbc.queryForList("SELECT * FROM users WHERE email = '" + email + "'");
