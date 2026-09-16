@@ -75,6 +75,19 @@ Already covered by step 1 (`conftest`, `kubeconform`, `kubeval`, `kube-score`, `
 `trivy`). Record only what is actually installed — QA uses what's present and reports gaps
 rather than failing on a tool that was never there.
 
+Then run the render gate once, from the repository root, and record its summary line and **every
+SKIP it printed**:
+
+```bash
+${CLAUDE_PLUGIN_ROOT}/validators/render-gate.sh .
+```
+
+A repository that does not render cleanly before this pipeline touches anything is worth telling
+the user about immediately, and a gate that passed because half its checks could not run is not
+a baseline anyone should quote later. If the repo ships its own validation script (a
+`validate-*.sh`, a documented `make validate`), record **that** as an override instead — the
+host's own gate is always more accurate than the shipped one.
+
 ### 7. Cluster context — the safety-critical probe
 ```bash
 kubectl config current-context 2>/dev/null
@@ -122,6 +135,8 @@ read-only and safe to record as a validation command.
 | Service mesh | istio (<version>) \| linkerd \| none |
 | GitOps tool | argocd \| flux \| none |
 | Policy/validation tools available | <only those actually present: conftest, kubeconform, kube-score, trivy, ...> |
+| Render gate at preflight | PASS \| FAIL — `<summary line, verbatim>` |
+| Checks that could not run | <every SKIP: the tool, and what it would have verified> |
 | Ephemeral-cluster tool available | kind \| k3d \| minikube \| none |
 | Current kube-context | `<name>` |
 | **Context classification** | **local-ephemeral** \| **unknown (UNSAFE)** |
@@ -131,8 +146,12 @@ read-only and safe to record as a validation command.
 ## Commands
 > Downstream agents run these verbatim. cd is scoped with subshells.
 
-# static validation (always safe — no cluster or cloud mutation)
-<helm lint <chart> | kustomize build <dir> | terraform -chdir=<dir> validate | kubeconform -strict -summary <files>>
+# static validation — the render gate, which composes the validators this repo needs.
+# It is deterministic and reports SKIP for anything it could not check, so nothing
+# downstream has to re-render a target by hand.
+${CLAUDE_PLUGIN_ROOT}/validators/render-gate.sh <scope>
+# ... scoped to a branch's changes instead:
+${CLAUDE_PLUGIN_ROOT}/validators/render-gate.sh --changed <base-ref>
 # policy check (if conftest/OPA present)
 conftest test <files> --policy <policy dir>
 # terraform plan — READ-ONLY, never apply/destroy

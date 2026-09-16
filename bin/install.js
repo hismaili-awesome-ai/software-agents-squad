@@ -6,7 +6,7 @@ const readline = require("node:readline");
 
 const DEFAULT_REPO =
   process.env.SPRING_BOOT_KIT_REPO ||
-  "https://github.ibm.com/Hicham-ISMAILI/awesome-ai-setup.git";
+  "https://github.com/hismaili-awesome-ai/software-agents-squad.git";
 // Kit-neutral so one catalog serves every plugin in the repo, and a plugin's remote ref is
 // identical to its local one (ADR-0001).
 const MARKETPLACE = "software-factory";

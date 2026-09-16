@@ -3,4 +3,9 @@
 # contains throwaway checkouts that must never be committed.
 .claude/
 
-docs
+# Pipeline artifacts the kits produce when test-run inside this repo. Scoped to
+# docs/pipeline/ deliberately: a bare `docs` ignores EVERY docs directory at any
+# depth, which silently excluded this repo's own ADRs and per-kit design docs —
+# the files README.md and the agent definitions link to.
+docs/pipeline/
+*/docs/pipeline/

@@ -95,7 +95,7 @@ Run this from anywhere — it registers the marketplace straight from the hosted
 clone) and installs the plugin. Requires the `claude` CLI and Node ≥ 18.
 
 ```bash
-npx git+https://github.ibm.com/Hicham-ISMAILI/awesome-ai-setup.git --plugin devops-team
+npx git+https://github.com/hismaili-awesome-ai/software-agents-squad.git --plugin devops-team
 ```
 
 It:

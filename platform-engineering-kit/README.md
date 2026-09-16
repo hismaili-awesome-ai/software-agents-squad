@@ -32,6 +32,8 @@ platform-engineering-kit/
                terraform-iac-conventions, gitops-conventions, platform-security,
                platform-testing, authoritative-references, platform-findings-protocol
     commands/  platform-feature.md (full pipeline), platform-audit.md (auditor only)
+    validators/    deterministic render gate — scripts, never model work
+    audit-lenses/  the judgement a schema cannot express, loaded on demand
 ```
 
 ## The eight agents
@@ -68,6 +70,69 @@ way Spring Boot's `mvnw test` never could. The kit encodes two distinct, non-neg
    Every unclassifiable context defaults to unsafe — see `docs/DESIGN.md` for why the default
    is asymmetric.
 
+## The render gate — deterministic checks are scripts, never model work
+
+`validators/render-gate.sh` composes the per-technology validators the repository actually needs.
+Preflight runs it once to record a baseline, the Implementer runs it before reporting, QA runs it
+as Tier 1, and the Auditor runs it before reading a single manifest.
+
+| Validator | Checks | Degrades to |
+|---|---|---|
+| `yaml.sh` | syntax, duplicate keys | Python parse when `yamllint` is absent |
+| `schema.sh` | manifests against component schemas (`kubeconform` + CRD catalog) | structural check, reported as SKIP |
+| `kustomize.sh` | every overlay builds | `oc` / `kubectl kustomize` |
+| `helm.sh` | `ci/*-values.yaml` renders, else `helm lint` | — |
+| `terraform.sh` | `fmt -check`, and `validate` where already initialized | SKIP — it never runs `init` for you |
+| `shell.sh` | `bash -n` + `shellcheck` | syntax only |
+
+```bash
+validators/render-gate.sh                          # whole repo, auto-detect
+validators/render-gate.sh deploy/kustomize         # scope to a subtree
+validators/render-gate.sh --only yaml,kustomize .  # pick validators explicitly
+validators/render-gate.sh --changed main           # only what the branch touched
+```
+
+**A check that cannot run reports SKIP, never PASS.** A missing binary must not silently become a
+green build, so the gate names what it did not verify — including, one level down, every CRD kind
+`kubeconform` had no schema for. A file whose only resources were unverified gets no PASS at all.
+
+**`--changed` narrows only what it safely can.** File-scoped checks (`yaml`, `schema`, `shell`)
+judge each file alone, so restricting them to the diff loses nothing. Build-scoped checks
+(`kustomize`, `helm`, `terraform`) do not have that property — one changed base breaks overlays
+nowhere near the diff — so they run over the whole scope regardless. A git ref the gate cannot
+resolve exits `2`; it never reports "no changes" for a ref that does not exist.
+
+## Audit lenses — and the reasons *not* to raise a finding
+
+`audit-lenses/<technology>/` carries what a schema cannot express. The Auditor loads **only the
+lenses its scope touches**, and never a lens for a technology the repository does not use.
+
+```
+audit-lenses/
+  core/         secrets.md  substitution.md              (always)
+  argocd/       applications.md  appproject-tenancy.md  sync-ordering.md
+  kubernetes/   node-placement.md  namespaces.md  workload-hygiene.md  rbac.md  pod-security.md
+  kustomize/    overlays.md
+  helm/         chart-hygiene.md
+  openshift/    olm.md
+  terraform/    state-and-providers.md  blast-radius.md
+  istio/        mtls-and-authz.md
+```
+
+Half of what a lens is for is stating when *not* to flag something — an auditor that reports
+noise trains reviewers to skim, and the finding that mattered goes with the rest:
+
+> **DaemonSet exception.** Collectors and agents that must run on every node (log collectors,
+> node exporters, OTel collectors in daemonset mode) are intentionally **not** pinned. Never flag
+> these as missing placement. — `kubernetes/node-placement.md`
+
+> An `AuthorizationPolicy` with an empty `spec: {}` **denies everything in its scope**. It reads
+> like a no-op and behaves like a default-deny. — `istio/mtls-and-authz.md`
+
+> Removing an element from a `count` list shifts every index after it, so one deletion replaces
+> every subsequent resource. `for_each` keyed by a stable identifier does not. —
+> `terraform/blast-radius.md`
+
 ## How it maps to the workspace's 9 goals
 
 | Goal | How the kit delivers it |
@@ -93,7 +158,7 @@ Run this from anywhere — it registers the marketplace straight from the hosted
 clone) and installs the plugin. Requires the `claude` CLI and Node ≥ 18.
 
 ```bash
-npx git+https://github.ibm.com/Hicham-ISMAILI/awesome-ai-setup.git --plugin platform-team
+npx git+https://github.com/hismaili-awesome-ai/software-agents-squad.git --plugin platform-team
 ```
 
 It:
@@ -143,6 +208,7 @@ Then add to `.claude/settings.local.json` in this repo:
   "permissions": {
     "allow": [
       "Bash(command -v:*)",
+      "Bash(:*render-gate.sh:*)", "Bash(:*validators/:*)",
       "Bash(kubectl api-resources:*)", "Bash(kubectl config current-context)",
       "Bash(kubectl cluster-info:*)", "Bash(kubectl get ns:*)",
       "Bash(oc version:*)",

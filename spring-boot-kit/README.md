@@ -59,7 +59,7 @@ Two paths: **remote** (`npx`, install into any project from the hosted repo) or 
 Run this from anywhere — it registers the marketplace straight from the hosted git repo (no clone) and installs the plugin. Requires the `claude` CLI and Node ≥ 18.
 
 ```bash
-npx git+https://github.ibm.com/Hicham-ISMAILI/awesome-ai-setup.git
+npx git+https://github.com/hismaili-awesome-ai/software-agents-squad.git
 ```
 
 It:

@@ -22,6 +22,17 @@ commands from its `## Commands` block **verbatim** for static validation (they c
 correct primary CLI, packaging tool, and policy engine). If `00-preflight.md` lists a blocking
 issue relevant to static validation, STOP and report it.
 
+Static validation is the render gate, scoped to what you touched:
+
+```bash
+${CLAUDE_PLUGIN_ROOT}/validators/render-gate.sh <the directory you changed>
+```
+
+It is a script, not a judgement call — never hand over a change while it exits non-zero, and
+never report a target as validated because it "looks right". **Read its SKIP lines as carefully
+as its failures**: a check that could not run is a gap in what you verified, not a pass, and your
+report says which ones did not run.
+
 ## Operating rules — HARD
 - **Validation-first.** For each resource: write the policy/schema check the SME's test plan
   calls for (a conftest rego assertion, a kubeconform expectation, a `terraform validate`

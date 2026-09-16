@@ -52,6 +52,8 @@ jq \
   | .permissions = (.permissions // {})
   | .permissions.allow = ((.permissions.allow // []) + [
       "Bash(command -v:*)",
+      "Bash(:*render-gate.sh:*)",
+      "Bash(:*validators/:*)",
       "Bash(kubectl api-resources:*)",
       "Bash(kubectl config current-context)",
       "Bash(kubectl cluster-info:*)",

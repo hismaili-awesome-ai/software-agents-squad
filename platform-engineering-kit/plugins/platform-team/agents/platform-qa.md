@@ -19,9 +19,20 @@ Output: `docs/pipeline/<feature>/04-qa-report.md`.
 ## Verification tiers — run in this order, stop escalating tiers on a hard blocker
 
 ### Tier 1 — Static validation (always run; never skip; no cluster/cloud needed)
-Run the preflight `## Commands` static-validation and policy-check commands verbatim:
-`helm lint`/`helm template`, `kustomize build`, `terraform -chdir=<dir> validate`,
-`kubeconform`/`kubeval`, `kube-score`, `conftest test`. Record pass/fail per tool.
+Run the render gate, which composes the validators this repository needs and returns one
+PASS/FAIL/SKIP line per target:
+
+```bash
+${CLAUDE_PLUGIN_ROOT}/validators/render-gate.sh <scope>
+```
+
+Run it **once** and quote its failing lines verbatim; never re-render a target to "check" it or
+read rendered YAML you did not need. Then run the policy-check commands from the preflight
+`## Commands` block (`conftest test`, `kube-score`) for what the gate does not cover.
+
+**Record every SKIP as a coverage gap.** A gate that passed because `kubeconform` is not
+installed has not verified any schema, and a report that lets that read as a pass is worse than
+no report. Any non-zero exit is a hard blocker: stop escalating tiers.
 
 ### Tier 2 — Terraform plan (read-only; only if Terraform is in scope)
 Run `terraform -chdir=<dir> plan` and record the summary of resources to add/change/destroy.
